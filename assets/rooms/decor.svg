@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e9e1d4"/><stop offset="1" stop-color="#d5c8b7"/></linearGradient>
+    <linearGradient id="cabinet" x2="0" y2="1"><stop stop-color="#9a7552"/><stop offset="1" stop-color="#73563c"/></linearGradient>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1200v720H0z"/>
+  <path fill="#a98764" d="M0 580h1200v140H0z"/>
+  <rect x="98" y="92" width="315" height="330" rx="8" fill="#ab8968"/>
+  <rect x="118" y="112" width="275" height="290" fill="#d9e0d9"/>
+  <path d="M255 112v290M118 254h275" stroke="#f4eee3" stroke-width="10"/>
+  <path d="M170 350l90-118 42 64 48-42 52 96z" fill="#7e8d77"/>
+  <rect x="655" y="80" width="300" height="260" rx="150" fill="#a1876c"/>
+  <rect x="675" y="100" width="260" height="220" rx="130" fill="#e6ded1"/>
+  <circle cx="805" cy="208" r="64" fill="#c6a579"/>
+  <path d="M780 210q25-52 50 0v56h-50z" fill="#71806a"/>
+  <path d="M0 500h1200" stroke="#c7b39a" stroke-width="4"/>
+  <rect x="290" y="440" width="700" height="155" rx="10" fill="url(#cabinet)"/>
+  <path d="M515 446v142M760 446v142" stroke="#5d4734" stroke-width="5" opacity=".6"/>
+  <circle cx="490" cy="516" r="8" fill="#d5bd98"/><circle cx="735" cy="516" r="8" fill="#d5bd98"/>
+  <path d="M410 440q-45-105 12-155 40 63 7 117 23-73 81-94-6 83-81 120" fill="#69785d"/>
+  <path d="M385 447h112l-12 72h-88z" fill="#b58864"/>
+  <path d="M610 438q-35-75 7-116 32 48 6 87 18-55 61-70-4 63-61 90" fill="#839078"/>
+  <path d="M590 443h85l-9 49h-67z" fill="#d3b88f"/>
+  <path d="M1020 520q-60-100-6-170 42 71 8 129 23-81 82-101-5 90-82 132" fill="#66765b"/>
+  <path d="M1000 535h120l-13 70h-94z" fill="#9d7554"/>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "furniture-website",
+  "private": true,
+  "scripts": {
+    "sass": "sass styles.scss styles.css",
+    "sass:watch": "sass --watch styles.scss:styles.css",
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "devDependencies": {
+    "sass": "^1.97.1"
+  }
+}

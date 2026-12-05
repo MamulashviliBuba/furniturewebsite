@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comfort Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Comfort Shop">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M15 20v8a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4v-8M15 25h18M19 32l-2 7m13-7 2 7M17 20v-3m14 3v-3" />
+      </svg>
+      <span class="brand-copy"><span>COMFORT</span><strong>SHOP</strong></span>
+    </a>
+
+    <label class="site-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      <input type="search" placeholder="ძებნა" aria-label="ძებნა">
+    </label>
+
+    <nav class="nav-right" aria-label="Main navigation">
+      <div class="categories-menu-wrap">
+        <button class="nav-categories" type="button" aria-expanded="false" aria-controls="category-mega-menu">კატეგორიები</button>
+        <div class="category-mega-menu" id="category-mega-menu" role="region" aria-label="პროდუქტის კატეგორიები">
+          <div class="category-menu-columns">
+            <div class="category-menu-stack">
+              <section class="category-menu-group" aria-label="ძირითადი კატეგორიები">
+                <ul class="category-menu-list" aria-label="ძირითადი კატეგორიები">
+                  <li><a href="shop.html">დესაო</a></li>
+                  <li><a href="shop.html">კარადა</a></li>
+                  <li><a href="shop.html">TV - სტენდი</a></li>
+                  <li><a href="shop.html">ვიტრინა</a></li>
+                  <li><a href="shop.html">კონსოლი</a></li>
+                  <li><a href="shop.html">კომოდი</a></li>
+                  <li><a href="shop.html">ტუმბო</a></li>
+                  <li><a href="shop.html">თარო</a></li>
+                  <li><a href="shop.html">გარე ავეჯი</a></li>
+                  <li><a href="shop.html">ბარი</a></li>
+                  <li><a href="shop.html">დივანი</a></li>
+                  <li><a href="shop.html">საწოლი</a></li>
+                  <li><a href="shop.html">გარდერობი</a></li>
+                </ul>
+              </section>
+            </div>
+            <div class="category-menu-stack">
+              <section class="category-menu-group">
+                <h2><a href="shop.html?category=decor">დეკორი</a></h2>
+                <ul>
+                  <li><a href="shop.html">სანათი</a></li>
+                  <li><a href="shop.html">ვაზა</a></li>
+                  <li><a href="shop.html">კედლის არტი</a></li>
+                  <li><a href="shop.html">ჭურჭელი</a></li>
+                  <li><a href="shop.html">ფარდა</a></li>
+                  <li><a href="shop.html">შირმა</a></li>
+                  <li><a href="shop.html">ყუთი</a></li>
+                  <li><a href="shop.html">სკივრი</a></li>
+                  <li><a href="shop.html">ბრა</a></li>
+                  <li><a href="shop.html">ნოხი</a></li>
+                </ul>
+              </section>
+              <section class="category-menu-group">
+                <h2><a href="shop.html?category=japanese">იაპონური</a></h2>
+                <ul>
+                  <li><a href="shop.html">Wabi Sabi</a></li>
+                  <li><a href="shop.html">Yakisugi</a></li>
+                </ul>
+              </section>
+            </div>
+            <div class="category-menu-stack">
+              <section class="category-menu-group">
+                <h2><a href="shop.html?category=tables">მაგიდა</a></h2>
+                <ul>
+                  <li><a href="shop.html">მისაღები</a></li>
+                  <li><a href="shop.html">საწერი</a></li>
+                  <li><a href="shop.html">ყავის</a></li>
+                  <li><a href="shop.html">ეზოს</a></li>
+                  <li><a href="shop.html">სამზარეულო</a></li>
+                  <li><a href="shop.html">დეკორატიული</a></li>
+                  <li><a href="shop.html">მაკიაჟის</a></li>
+                </ul>
+              </section>
+              <section class="category-menu-group">
+                <h2><a href="shop.html?category=chairs">სკამი</a></h2>
+                <ul>
+                  <li><a href="shop.html">კომპიუტერის</a></li>
+                  <li><a href="shop.html">სავარძელი</a></li>
+                  <li><a href="shop.html">სკამი</a></li>
+                  <li><a href="shop.html">ბენჩი</a></li>
+                  <li><a href="shop.html">პუფი</a></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="about.html">ჩვენ შესახებ</a>
+      <a href="#contact">კონტაქტი</a>
+      <div class="language-switcher">
+        <button class="language" type="button" aria-label="Select language" aria-haspopup="menu" aria-expanded="false" aria-controls="language-options">
+          <img class="flag" src="assets/flags/Flag_of_Georgia.svg" alt="">
+        </button>
+        <div class="language-options" id="language-options" role="menu" aria-label="Select language" hidden>
+          <button type="button" role="menuitemradio" data-language="ka" aria-checked="true" aria-label="Georgian">
+            <img class="flag" src="assets/flags/Flag_of_Georgia.svg" alt=""><span>ქართული</span>
+          </button>
+          <button type="button" role="menuitemradio" data-language="en" aria-checked="false" aria-label="English">
+            <img class="flag" src="assets/flags/Flag_of_the_United_Kingdom_(3-5).svg.webp" alt=""><span>English</span>
+          </button>
+          <button type="button" role="menuitemradio" data-language="ru" aria-checked="false" aria-label="Russian">
+            <img class="flag" src="assets/flags/Flag_of_Russia.svg.webp" alt=""><span>Русский</span>
+          </button>
+        </div>
+      </div>
+      <button class="icon-button basket" aria-label="Basket">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h3l3 14h12l3-10H9M12 25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm10 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+      </button>
+      <button class="icon-button menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Featured furniture">
+      <div class="hero-slider">
+        <img class="hero-slide" src="assets/hero/patio.webp" alt="Outdoor sofa and coffee table in a garden">
+        <div class="hero-shade"></div>
+        <a class="hero-image-link" href="shop.html" aria-label="ონლაინ მაღაზია">
+          <span>ონლაინ მაღაზია</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="collection" id="new">
+      <h1 class="category-title">მთავარი კატეგორიები</h1>
+      <nav class="room-grid" aria-label="ოთახების მიხედვით კატეგორიები">
+        <a class="room-card" href="shop.html?room=bathroom">
+          <img class="room-card-image" src="assets/rooms/bathroom.svg" alt="Stylized bathroom interior" loading="lazy">
+          <span class="room-card-index">01</span><span class="room-card-name">აბაზანა</span><span class="room-card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="room-card" href="shop.html?room=living-room">
+          <img class="room-card-image" src="assets/rooms/living-room.svg" alt="Stylized living room with a sofa" loading="lazy">
+          <span class="room-card-index">02</span><span class="room-card-name">მისაღები</span><span class="room-card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="room-card" href="shop.html?room=kitchen">
+          <img class="room-card-image" src="assets/rooms/kitchen.svg" alt="Stylized kitchen interior" loading="lazy">
+          <span class="room-card-index">03</span><span class="room-card-name">სამზარეულო</span><span class="room-card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="room-card" href="shop.html?room=entryway">
+          <img class="room-card-image" src="assets/rooms/entryway.svg" alt="Stylized entryway with a bench and console" loading="lazy">
+          <span class="room-card-index">04</span><span class="room-card-name">შემოსასვლელი</span><span class="room-card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="room-card" href="shop.html?room=bedroom">
+          <img class="room-card-image" src="assets/rooms/bedroom.svg" alt="Stylized bedroom interior" loading="lazy">
+          <span class="room-card-index">05</span><span class="room-card-name">საძინებელი</span><span class="room-card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="room-card" href="shop.html?room=office">
+          <img class="room-card-image" src="assets/rooms/office.svg" alt="Stylized home office with a desk" loading="lazy">
+          <span class="room-card-index">06</span><span class="room-card-name">კაბინეტი</span><span class="room-card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="room-card" href="shop.html?room=yard">
+          <img class="room-card-image" src="assets/rooms/yard.svg" alt="Stylized garden patio" loading="lazy">
+          <span class="room-card-index">07</span><span class="room-card-name">ეზო</span><span class="room-card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="room-card" href="shop.html?room=balcony">
+          <img class="room-card-image" src="assets/rooms/balcony.svg" alt="Stylized furnished balcony" loading="lazy">
+          <span class="room-card-index">08</span><span class="room-card-name">აივანი</span><span class="room-card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="room-card" href="shop.html?room=decor">
+          <img class="room-card-image" src="assets/rooms/decor.svg" alt="Stylized interior decor and sideboard" loading="lazy">
+          <span class="room-card-index">09</span><span class="room-card-name">დეკორი</span><span class="room-card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 · Comfort Shop</span>
+    <div>
+      <a href="shopping-guide.html">მაღაზიის ინსტრუქცია</a>
+    </div>
+  </footer>
+
+  <div class="mobile-menu" id="mobile-navigation" aria-hidden="true">
+    <button class="close-menu" type="button" aria-label="Close menu">×</button>
+    <div class="mobile-category-disclosure">
+      <button class="mobile-categories-toggle" type="button" aria-expanded="false" aria-controls="mobile-category-links">კატეგორიები</button>
+      <div class="mobile-category-links" id="mobile-category-links" hidden></div>
+    </div>
+    <a href="about.html">ჩვენ შესახებ</a>
+    <a href="#contact">კონტაქტი</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

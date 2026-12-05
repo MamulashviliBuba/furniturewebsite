@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9e3dd"/><stop offset="1" stop-color="#b9c9bc"/></linearGradient>
+    <linearGradient id="deck" x2="0" y2="1"><stop stop-color="#bd986d"/><stop offset="1" stop-color="#98744f"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v720H0z"/>
+  <circle cx="950" cy="130" r="72" fill="#efd69d"/>
+  <path fill="#839377" d="M0 400q190-130 360 0t350-5 490 4v321H0z"/>
+  <path fill="url(#deck)" d="M0 525h1200v195H0z"/>
+  <path d="M0 568h1200M0 620h1200M0 672h1200" stroke="#876647" stroke-width="5" opacity=".65"/>
+  <path d="M90 105h850M145 105v330M885 105v330" stroke="#725a3f" stroke-width="22"/>
+  <path d="M145 145h740" stroke="#b38c62" stroke-width="10"/>
+  <path d="M160 170q130 100 265 0t260 0 200 0v100H160z" fill="#eadfc9"/>
+  <path d="M330 405h570v40H330zM380 445v135M850 445v135" stroke="#765b40" stroke-width="18"/>
+  <ellipse cx="620" cy="408" rx="170" ry="36" fill="#c09a6b"/>
+  <path d="M620 408v120M495 430v55M745 430v55" stroke="#77593c" stroke-width="12"/>
+  <path d="M490 530q-70-80-10-140 55 60 17 111 33-65 92-61-27 79-99 90" fill="#5f7656"/>
+  <path d="M895 538q-50-112 14-181 42 77 5 137 25-84 91-107-5 97-91 141" fill="#71845f"/>
+  <path d="M454 546h90l-10 68h-70zM874 553h100l-12 75h-76z" fill="#aa7955"/>
+</svg>

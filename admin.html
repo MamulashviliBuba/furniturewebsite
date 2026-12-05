@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>პროდუქტების მართვა</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-page">
+    <main class="admin-main">
+      <a class="admin-back" href="shop.html">← მაღაზიაში დაბრუნება</a>
+      <h1>ადმინისტრატორის პანელი</h1>
+      <form id="product-form" class="product-form">
+        <label>დასახელება <input name="name" required /></label>
+        <label>კატეგორია
+          <select name="category" required>
+            <option value="sideboards">დესაო</option>
+            <option value="wardrobes">კარადა</option>
+            <option value="tv-stands">TV - სტენდი</option>
+            <option value="display-cabinets">ვიტრინა</option>
+            <option value="consoles">კონსოლი</option>
+            <option value="dressers">კომოდი</option>
+            <option value="nightstands">ტუმბო</option>
+            <option value="shelves">თარო</option>
+            <option value="outdoor-furniture">გარე ავეჯი</option>
+            <option value="bar">ბარი</option>
+            <option value="sofas">დივანი</option>
+            <option value="beds">საწოლი</option>
+            <option value="closets">გარდერობი</option>
+            <optgroup label="დეკორი">
+              <option value="lighting" data-parent-category="decor">სანათი</option>
+              <option value="vases" data-parent-category="decor">ვაზა</option>
+              <option value="wall-art" data-parent-category="decor">კედლის არტი</option>
+              <option value="tableware" data-parent-category="decor">ჭურჭელი</option>
+              <option value="curtains" data-parent-category="decor">ფარდა</option>
+              <option value="room-dividers" data-parent-category="decor">შირმა</option>
+              <option value="boxes" data-parent-category="decor">ყუთი</option>
+              <option value="chests" data-parent-category="decor">სკივრი</option>
+              <option value="sconces" data-parent-category="decor">ბრა</option>
+              <option value="rugs" data-parent-category="decor">ნოხი</option>
+            </optgroup>
+            <optgroup label="მაგიდა">
+              <option value="living-tables" data-parent-category="tables">მისაღები</option>
+              <option value="writing-tables" data-parent-category="tables">საწერი</option>
+              <option value="coffee-tables" data-parent-category="tables">ყავის</option>
+              <option value="outdoor-tables" data-parent-category="tables">ეზოს</option>
+              <option value="kitchen-tables" data-parent-category="tables">სამზარეულო</option>
+              <option value="decorative-tables" data-parent-category="tables">დეკორატიული</option>
+              <option value="vanity-tables" data-parent-category="tables">მაკიაჟის</option>
+            </optgroup>
+            <optgroup label="სკამი">
+              <option value="computer-chairs" data-parent-category="chairs">კომპიუტერის</option>
+              <option value="armchairs" data-parent-category="chairs">სავარძელი</option>
+              <option value="chairs" data-parent-category="chairs">სკამი</option>
+              <option value="benches" data-parent-category="chairs">ბენჩი</option>
+              <option value="poufs" data-parent-category="chairs">პუფი</option>
+            </optgroup>
+            <optgroup label="იაპონური">
+              <option value="wabi-sabi" data-parent-category="japanese">Wabi Sabi</option>
+              <option value="yakisugi" data-parent-category="japanese">Yakisugi</option>
+            </optgroup>
+          </select>
+        </label>
+        <fieldset class="admin-full room-filter-fieldset">
+          <legend>ოთახები (დამოუკიდებელი ფილტრი; აირჩიეთ ყველა შესაბამისი)</legend>
+          <div class="room-filter-options">
+            <label><input name="rooms" type="checkbox" value="bathroom" /> აბაზანა</label>
+            <label><input name="rooms" type="checkbox" value="living-room" /> მისაღები</label>
+            <label><input name="rooms" type="checkbox" value="kitchen" /> სამზარეულო</label>
+            <label><input name="rooms" type="checkbox" value="entryway" /> შემოსასვლელი</label>
+            <label><input name="rooms" type="checkbox" value="bedroom" /> საძინებელი</label>
+            <label><input name="rooms" type="checkbox" value="office" /> კაბინეტი</label>
+            <label><input name="rooms" type="checkbox" value="yard" /> ეზო</label>
+            <label><input name="rooms" type="checkbox" value="balcony" /> აივანი</label>
+            <label><input name="rooms" type="checkbox" value="decor" /> დეკორი</label>
+          </div>
+        </fieldset>
+        <label>ფასი (₾) <input name="price" type="number" min="0" step="0.01" required /></label>
+        <label>ფასდაკლების ფასი (₾) <input name="salePrice" type="number" min="0" step="0.01" /></label>
+        <fieldset class="admin-full product-detail-admin-fieldset">
+          <legend>პროდუქტის მახასიათებლები</legend>
+          <div class="product-specification-admin-groups">
+            <fieldset class="product-specification-admin-group">
+              <legend>ძირითადი ინფორმაცია</legend>
+              <div class="product-specification-admin-fields">
+                <label>ბრენდი <input name="brand" /></label>
+                <label>მწარმოებელი ქვეყანა <input name="countryOfManufacture" /></label>
+              </div>
+            </fieldset>
+            <fieldset class="product-specification-admin-group">
+              <legend>ზომები და წონა</legend>
+              <div class="product-specification-admin-fields">
+                <label>ფიზიკური წონა <input name="physicalWeight" /></label>
+                <label>ფიზიკური ზომა <input name="physicalSize" /></label>
+                <label>სიმაღლე <input name="height" /></label>
+                <label>სიგანე <input name="width" /></label>
+                <label>სიღრმე <input name="depth" /></label>
+              </div>
+            </fieldset>
+            <fieldset class="product-specification-admin-group">
+              <legend>მასალა და კონსტრუქცია</legend>
+              <div class="product-specification-admin-fields">
+                <label>მასალა <input name="material" /></label>
+                <label>ფეხების რაოდენობა <input name="numberOfLegs" /></label>
+                <label>ფეხების მასალა <input name="legMaterial" /></label>
+              </div>
+            </fieldset>
+            <fieldset class="product-specification-admin-group">
+              <legend>დამატებითი მახასიათებლები</legend>
+              <div class="product-specification-admin-fields">
+                <label class="admin-full">დამატებითი მახასიათებლები <textarea name="additionalCharacteristics" rows="3"></textarea></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="product-detail-admin-fields admin-full">
+            <label>ტიპი <input name="detailType" /></label>
+            <label>ფერის აღწერა <input name="colorDescription" /></label>
+          </div>
+          <div class="admin-color-variants">
+            <div class="admin-color-variants-heading">
+              <strong>ფერები და მათთან დაკავშირებული ფოტოები</strong>
+              <button id="add-color-variant" type="button">ფერის დამატება</button>
+            </div>
+            <p class="admin-full">მინიმუმ ერთი ფერის ვარიანტი სავალდებულოა; სურვილისამებრ შეგიძლიათ დამატებითი ფერების დამატება.</p>
+            <div id="color-variants-list"></div>
+          </div>
+        </fieldset>
+        <label class="admin-full">ზოგადი/სარეზერვო ფოტოები (არასავალდებულო)
+          <small>პროდუქტის გვერდზე ფოტოები ფერის ვარიანტების მიხედვით გამოჩნდება.</small>
+          <input name="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple />
+        </label>
+        <div id="generic-image-preview" class="admin-image-preview-list admin-full"></div>
+        <p id="image-edit-note" class="admin-full" hidden>არსებული ფოტოები ჩანს ქვემოთ. წაშალეთ არასასურველი ფოტოები და აირჩიეთ ახლები დასამატებლად.</p>
+        <label class="admin-checkbox"><input name="featured" type="checkbox" /> რჩეული</label>
+        <label class="admin-checkbox"><input name="new" type="checkbox" /> ახალი</label>
+        <label class="admin-full">აღწერა <textarea name="description" rows="4"></textarea></label>
+        <button class="admin-submit" type="submit">პროდუქტის დამატება</button>
+        <button class="admin-cancel" type="button" hidden>რედაქტირების გაუქმება</button>
+      </form>
+      <p id="admin-status" role="status"></p>
+      <section class="admin-list" aria-label="არსებული პროდუქტები">
+        <h2>პროდუქტები</h2>
+        <div id="admin-products"></div>
+      </section>
+    </main>
+    <script src="admin.js"></script>
+  </body>
+</html>
