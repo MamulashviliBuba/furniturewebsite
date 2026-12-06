@@ -1,5 +1,7 @@
 (() => {
-const apiBaseUrl = "http://127.0.0.1:8000";
+const apiBaseUrl = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+  ? "http://127.0.0.1:8000"
+  : "";
 const storeWhatsAppPhone = "995592922392";
 const detailContent = document.querySelector("#product-detail-content");
 const breadcrumb = document.querySelector("#product-breadcrumb");
@@ -85,7 +87,11 @@ function getAssignedRoomLabels(product, language = activeLanguage) {
 }
 
 function getImageUrl(image) {
-  return image.startsWith("/uploads/") ? `${apiBaseUrl}${image}` : image;
+  return image.startsWith("/uploads/")
+    ? apiBaseUrl
+      ? `${apiBaseUrl}${image}`
+      : new URL(image.slice(1), document.baseURI).href
+    : image;
 }
 
 function renderGalleryPreviews(images, activeIndex) {
@@ -410,9 +416,14 @@ async function loadProduct() {
   }
 
   try {
-    const response = await fetch(`${apiBaseUrl}/api/products/${encodeURIComponent(id)}`);
-    const product = await response.json();
-    if (!response.ok) throw new Error(product.error || "პროდუქტი ვერ მოიძებნა.");
+    const url = apiBaseUrl
+      ? `${apiBaseUrl}/api/products/${encodeURIComponent(id)}`
+      : new URL("data/products.json", document.baseURI);
+    const response = await fetch(url);
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "პროდუქტი ვერ მოიძებნა.");
+    const product = apiBaseUrl ? result : result.find((item) => item.id === id);
+    if (!product) throw new Error("პროდუქტი ვერ მოიძებნა.");
     const titleByLanguage = Object.fromEntries(
       ["ka", "en", "ru"].map((language) => [
         language,

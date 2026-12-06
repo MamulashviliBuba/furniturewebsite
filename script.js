@@ -316,7 +316,19 @@ const translations = {
   "Stylized furnished balcony": { ka: "სტილიზებული მოწყობილი აივანი", ru: "Стилизованный меблированный балкон" },
   "Stylized interior decor and sideboard": { ka: "სტილიზებული ინტერიერის დეკორი და კომოდი", ru: "Стилизованный интерьерный декор и комод" }
 };
-const apiBaseUrl = "http://127.0.0.1:8000";
+const apiBaseUrl = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+  ? "http://127.0.0.1:8000"
+  : "";
+const staticCategoryGroups = {
+  tables: ["consoles", "living-tables", "writing-tables", "coffee-tables", "outdoor-tables", "kitchen-tables", "decorative-tables", "vanity-tables"],
+  cabinets: ["display-cabinets"],
+  dressers: ["dressers", "nightstands"],
+  closets: ["wardrobes"],
+  decor: ["lighting", "vases", "wall-art", "tableware", "curtains", "room-dividers", "boxes", "chests", "sconces", "rugs"],
+  desks: ["writing-tables"],
+  chairs: ["computer-chairs", "armchairs", "chairs", "benches", "poufs"],
+  japanese: ["wabi-sabi", "yakisugi"]
+};
 
 const languageFlags = {
   ka: "assets/flags/Flag_of_Georgia.svg",
@@ -990,9 +1002,28 @@ if (productGrid) {
     productGrid.innerHTML = '<p class="product-status">იტვირთება...</p>';
     try {
       const apiCategory = activeCategory === "new" || activeCategory === "sale" ? "all" : activeCategory;
-      const response = await fetch(`${apiBaseUrl}/api/products?category=${encodeURIComponent(apiCategory)}&room=${encodeURIComponent(activeRoom)}&search=${encodeURIComponent(searchTerm)}`);
+      const url = apiBaseUrl
+        ? `${apiBaseUrl}/api/products?category=${encodeURIComponent(apiCategory)}&room=${encodeURIComponent(activeRoom)}&search=${encodeURIComponent(searchTerm)}`
+        : new URL("data/products.json", document.baseURI);
+      const response = await fetch(url);
       if (!response.ok) throw new Error("Products could not be loaded.");
       let products = await response.json();
+
+      if (!apiBaseUrl) {
+        if (apiCategory !== "all") {
+          const categories = staticCategoryGroups[apiCategory] || [apiCategory];
+          products = products.filter((product) => categories.includes(product.category) || product.parentCategory === apiCategory);
+        }
+        if (activeRoom) {
+          products = products.filter((product) => Array.isArray(product.rooms) && product.rooms.includes(activeRoom));
+        }
+        if (searchTerm) {
+          const search = searchTerm.toLowerCase();
+          products = products.filter((product) =>
+            [product.name, product.categoryName, product.description, JSON.stringify(product.names)].join(" ").toLowerCase().includes(search)
+          );
+        }
+      }
 
       if (activeCategory === "new") products = products.filter((product) => product.new);
       if (activeCategory === "sale") products = products.filter((product) => product.salePrice);
@@ -1019,7 +1050,11 @@ if (productGrid) {
         const productImage = product.colorVariants?.[0]?.images?.[0]
           || product.images?.[0]
           || "assets/hero/living-room.webp";
-        const image = productImage.startsWith("/uploads/") ? `${apiBaseUrl}${productImage}` : productImage;
+        const image = productImage.startsWith("/uploads/")
+          ? apiBaseUrl
+            ? `${apiBaseUrl}${productImage}`
+            : new URL(productImage.slice(1), document.baseURI).href
+          : productImage;
         const price = product.salePrice
           ? `<span class="product-price sale">${formatPrice(product.salePrice)}</span><del>${formatPrice(product.price)}</del>`
           : `<span class="product-price">${formatPrice(product.price)}</span>`;
