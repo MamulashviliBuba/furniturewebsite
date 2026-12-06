@@ -9,6 +9,18 @@ const translations = {
   "Product categories": { ka: "პროდუქტის კატეგორიები", en: "Product categories", ru: "Категории товаров" },
   "ძირითადი კატეგორიები": { en: "Main categories", ru: "Основные категории" },
   "Basket": { ka: "კალათა", en: "Basket", ru: "Корзина" },
+  "Cart": { ka: "კალათა", en: "Cart", ru: "Корзина" },
+  "Your cart": { ka: "შენი კალათა", en: "Your cart", ru: "Ваша корзина" },
+  "Your cart is empty.": { ka: "კალათა ცარიელია.", en: "Your cart is empty.", ru: "Корзина пуста." },
+  "Continue shopping": { ka: "შოპინგის გაგრძელება", en: "Continue shopping", ru: "Продолжить покупки" },
+  "Order via WhatsApp": { ka: "შეკვეთის გაფორმება WhatsApp-ით", en: "Order via WhatsApp", ru: "Оформить заказ через WhatsApp" },
+  "Subtotal": { ka: "ჯამი", en: "Subtotal", ru: "Итого" },
+  "Remove": { ka: "წაშლა", en: "Remove", ru: "Удалить" },
+  "Decrease quantity": { ka: "რაოდენობის შემცირება", en: "Decrease quantity", ru: "Уменьшить количество" },
+  "Increase quantity": { ka: "რაოდენობის გაზრდა", en: "Increase quantity", ru: "Увеличить количество" },
+  "Close cart": { ka: "კალათის დახურვა", en: "Close cart", ru: "Закрыть корзину" },
+  "Color": { ka: "ფერი", en: "Color", ru: "Цвет" },
+  "Quantity": { ka: "რაოდენობა", en: "Quantity", ru: "Количество" },
   "Open menu": { ka: "მენიუს გახსნა", en: "Open menu", ru: "Открыть меню" },
   "Close menu": { ka: "მენიუს დახურვა", en: "Close menu", ru: "Закрыть меню" },
   "Featured furniture": { ka: "რჩეული ავეჯი", en: "Featured furniture", ru: "Подборка мебели" },
@@ -241,6 +253,43 @@ const translations = {
   },
   "მზად ხარ კოლექციის დასათვალიერებლად?": { en: "Ready to explore the collection?", ru: "Готовы посмотреть коллекцию?" },
   "მაღაზიაში გადასვლა": { en: "Go to the shop", ru: "Перейти в магазин" },
+  "კონტაქტი · Comfort Shop": { en: "Contact · Comfort Shop", ru: "Контакты · Comfort Shop" },
+  "ჩვენთან დაკავშირება": { en: "Get in touch", ru: "Свяжитесь с нами" },
+  "გაქვს კითხვა პროდუქტზე, მიწოდებაზე ან შენობის განთავსებაზე — დაგვიკავშირდი სასურველი გზით.": {
+    en: "Have a question about a product, delivery, or placing furniture in your space? Contact us in the way that works for you.",
+    ru: "Есть вопрос о товаре, доставке или размещении мебели в интерьере? Свяжитесь с нами удобным способом."
+  },
+  "საკონტაქტო ინფორმაცია": { en: "Contact information", ru: "Контактная информация" },
+  "მისამართი": { en: "Address", ru: "Адрес" },
+  "თბილისი, საქართველო": { en: "Tbilisi, Georgia", ru: "Тбилиси, Грузия" },
+  "ვიზიტისთვის გთხოვთ წინასწარ დაგვიკავშირდით.": {
+    en: "Please contact us in advance before visiting.",
+    ru: "Перед визитом, пожалуйста, свяжитесь с нами заранее."
+  },
+  "ტელეფონი": { en: "Phone", ru: "Телефон" },
+  "ორშაბათი–შაბათი · 10:00–19:00": {
+    en: "Monday–Saturday · 10:00–19:00",
+    ru: "Понедельник–суббота · 10:00–19:00"
+  },
+  "ელფოსტა": { en: "Email", ru: "Электронная почта" },
+  "შეტყობინებაზე პასუხს ვცდილობთ იმავე სამუშაო დღეზე.": {
+    en: "We aim to respond to messages on the same working day.",
+    ru: "Мы стараемся отвечать на сообщения в тот же рабочий день."
+  },
+  "მოგვწერე": { en: "Write to us", ru: "Напишите нам" },
+  "რა დაგეხმაროთ?": { en: "How can we help?", ru: "Чем мы можем помочь?" },
+  "სახელი და გვარი": { en: "Full name", ru: "Имя и фамилия" },
+  "თემა": { en: "Subject", ru: "Тема" },
+  "პროდუქტის შესახებ": { en: "About a product", ru: "О товаре" },
+  "მიწოდება და შეკვეთა": { en: "Delivery and order", ru: "Доставка и заказ" },
+  "ინტერიერის კონსულტაცია": { en: "Interior consultation", ru: "Консультация по интерьеру" },
+  "სხვა": { en: "Other", ru: "Другое" },
+  "შეტყობინება": { en: "Message", ru: "Сообщение" },
+  "გაგზავნა": { en: "Send", ru: "Отправить" },
+  "მადლობა! თქვენი შეტყობინება მიღებულია.": {
+    en: "Thank you! Your message has been received.",
+    ru: "Спасибо! Ваше сообщение получено."
+  },
   "Outdoor sofa and coffee table in a garden": {
     ka: "ბაღის გარე დივანი და ყავის მაგიდა",
     ru: "Уличный диван и журнальный столик в саду"
@@ -424,6 +473,293 @@ const translationObserver = new MutationObserver((records) => {
   });
 });
 translationObserver.observe(document.body, { childList: true, subtree: true });
+
+const cartStorageKey = "comfort-shop-cart";
+const cartWhatsAppPhone = "995592922392";
+const cartButtons = [...document.querySelectorAll(".basket")];
+let cartItems = [];
+let cartTrigger = null;
+
+function escapeCartHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function isValidCartItem(item) {
+  return item
+    && typeof item.key === "string"
+    && typeof item.id === "string"
+    && typeof item.name === "string"
+    && typeof item.price === "number"
+    && Number.isFinite(item.price)
+    && item.price >= 0
+    && typeof item.image === "string"
+    && Number.isInteger(item.quantity)
+    && item.quantity > 0;
+}
+
+try {
+  const savedCart = localStorage.getItem(cartStorageKey);
+  if (savedCart) {
+    const parsedCart = JSON.parse(savedCart);
+    if (Array.isArray(parsedCart)) {
+      cartItems = parsedCart.filter(isValidCartItem);
+      if (cartItems.length !== parsedCart.length) {
+        console.error("Some invalid saved cart entries were ignored.");
+      }
+    } else {
+      console.error("Saved cart data is not a list.");
+    }
+  }
+} catch (error) {
+  console.error("Could not read the saved cart:", error);
+}
+
+document.body.insertAdjacentHTML("beforeend", `
+  <div class="cart-overlay">
+    <button class="cart-scrim" type="button" data-cart-action="close" aria-label="Close cart"></button>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" tabindex="-1">
+      <header class="cart-drawer-header">
+        <div>
+          <p class="about-kicker">COMFORT SHOP</p>
+          <h2 id="cart-title">Your cart</h2>
+        </div>
+        <button class="cart-close" type="button" data-cart-action="close" aria-label="Close cart">×</button>
+      </header>
+      <div class="cart-drawer-content">
+        <p class="cart-empty" hidden>Your cart is empty.</p>
+        <a class="cart-empty-link" href="shop.html" data-cart-action="close" hidden>Continue shopping</a>
+        <ul class="cart-items" aria-label="Your cart"></ul>
+      </div>
+      <footer class="cart-drawer-footer" hidden>
+        <div class="cart-subtotal"><span>Subtotal</span><strong></strong></div>
+        <a class="cart-order-button" href="#" target="_blank" rel="noopener noreferrer">Order via WhatsApp</a>
+      </footer>
+    </aside>
+  </div>
+`);
+
+const cartOverlay = document.querySelector(".cart-overlay");
+const cartDrawer = document.querySelector(".cart-drawer");
+const cartItemList = document.querySelector(".cart-items");
+const cartEmptyMessage = document.querySelector(".cart-empty");
+const cartEmptyLink = document.querySelector(".cart-empty-link");
+const cartDrawerFooter = document.querySelector(".cart-drawer-footer");
+const cartCloseButton = document.querySelector(".cart-close");
+const cartOrderButton = document.querySelector(".cart-order-button");
+const cartSubtotal = document.querySelector(".cart-subtotal strong");
+
+function formatCartPrice(value) {
+  const locale = activeLanguage === "ka" ? "ka-GE" : activeLanguage === "ru" ? "ru-RU" : "en-US";
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "GEL",
+    maximumFractionDigits: 0
+  }).format(value);
+}
+
+function getCartItemName(item) {
+  return translate(item.names?.[activeLanguage] || item.names?.ka || item.name, activeLanguage);
+}
+
+function buildCartOrderUrl() {
+  const greeting = {
+    ka: "გამარჯობა, მსურს შემდეგი პროდუქტების შეკვეთა:",
+    en: "Hello, I would like to order the following products:",
+    ru: "Здравствуйте, я хотел(а) бы заказать следующие товары:"
+  }[activeLanguage];
+  const lines = cartItems.map((item) => {
+    const color = item.variant
+      ? ` (${translate("Color", activeLanguage)}: ${translate(item.variant, activeLanguage)})`
+      : "";
+    return `- ${getCartItemName(item)}${color} × ${item.quantity} — ${formatCartPrice(item.price * item.quantity)}`;
+  });
+  const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  return `https://wa.me/${cartWhatsAppPhone}?text=${encodeURIComponent([
+    greeting,
+    ...lines,
+    `${translate("Subtotal", activeLanguage)}: ${formatCartPrice(total)}`
+  ].join("\n"))}`;
+}
+
+function renderCart() {
+  const quantity = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  cartButtons.forEach((button) => {
+    const count = button.querySelector(".basket-count");
+    if (count) {
+      count.textContent = String(quantity);
+      count.hidden = quantity === 0;
+    }
+    button.setAttribute("aria-label", translate("Basket", activeLanguage));
+  });
+
+  cartEmptyMessage.hidden = cartItems.length > 0;
+  cartEmptyLink.hidden = cartItems.length > 0;
+  cartItemList.innerHTML = cartItems.map((item) => {
+    const image = item.image.startsWith("/uploads/")
+      ? `${apiBaseUrl}${item.image}`
+      : item.image;
+    const variant = item.variant
+      ? `<p class="cart-item-variant">${escapeCartHtml(translate("Color", activeLanguage))}: ${escapeCartHtml(translate(item.variant, activeLanguage))}</p>`
+      : "";
+    return `
+      <li class="cart-item" data-cart-key="${escapeCartHtml(item.key)}">
+        <img class="cart-item-image" src="${escapeCartHtml(image)}" alt="">
+        <div class="cart-item-info">
+          <h3>${escapeCartHtml(getCartItemName(item))}</h3>
+          ${variant}
+          <p class="cart-item-price">${escapeCartHtml(formatCartPrice(item.price))}</p>
+          <div class="cart-item-controls">
+            <div class="cart-quantity">
+              <button type="button" data-cart-action="decrease" aria-label="Decrease quantity">−</button>
+              <span aria-label="Quantity">${item.quantity}</span>
+              <button type="button" data-cart-action="increase" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="cart-remove" type="button" data-cart-action="remove">Remove</button>
+          </div>
+        </div>
+      </li>
+    `;
+  }).join("");
+
+  const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  cartDrawerFooter.hidden = cartItems.length === 0;
+  cartSubtotal.textContent = formatCartPrice(total);
+  cartOrderButton.href = cartItems.length ? buildCartOrderUrl() : "#";
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem(cartStorageKey, JSON.stringify(cartItems));
+  } catch (error) {
+    console.error("Could not save the cart:", error);
+    throw error;
+  }
+  renderCart();
+}
+
+function setCartOpen(open, trigger = document.activeElement) {
+  cartOverlay.classList.toggle("is-open", open);
+  cartDrawer.setAttribute("aria-hidden", String(!open));
+  cartButtons.forEach((button) => button.setAttribute("aria-expanded", String(open)));
+  document.body.classList.toggle("cart-is-open", open);
+
+  if (open) {
+    cartTrigger = trigger;
+    cartCloseButton.focus();
+  } else if (cartTrigger instanceof HTMLElement) {
+    cartTrigger.focus({ preventScroll: true });
+    cartTrigger = null;
+  }
+}
+
+function addToCart(product) {
+  if (!product || typeof product.id !== "string" || !product.id.trim()) {
+    throw new TypeError("A product id is required to add an item to the cart.");
+  }
+  if (typeof product.name !== "string" || !product.name.trim()) {
+    throw new TypeError("A product name is required to add an item to the cart.");
+  }
+  if (typeof product.price !== "number" || !Number.isFinite(product.price) || product.price < 0) {
+    throw new TypeError("A valid product price is required to add an item to the cart.");
+  }
+
+  const variant = typeof product.variant === "string" ? product.variant : "";
+  const key = `${product.id}::${variant}`;
+  const existingItem = cartItems.find((item) => item.key === key);
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cartItems.push({
+      key,
+      id: product.id,
+      name: product.name,
+      names: product.names && typeof product.names === "object" ? product.names : {},
+      image: typeof product.image === "string" ? product.image : "assets/hero/living-room.webp",
+      price: product.price,
+      variant,
+      quantity: 1
+    });
+  }
+
+  saveCart();
+  setCartOpen(true, document.activeElement);
+}
+
+window.addToCart = addToCart;
+
+cartButtons.forEach((button) => {
+  button.addEventListener("click", () => setCartOpen(true, button));
+});
+
+cartOverlay.addEventListener("click", (event) => {
+  const actionButton = event.target.closest("[data-cart-action]");
+  if (!actionButton) return;
+  const { cartAction } = actionButton.dataset;
+  if (cartAction === "close") {
+    setCartOpen(false);
+    return;
+  }
+
+  const itemElement = actionButton.closest(".cart-item");
+  if (!itemElement) return;
+  const itemIndex = cartItems.findIndex((item) => item.key === itemElement.dataset.cartKey);
+  if (itemIndex < 0) return;
+  if (cartAction === "remove") {
+    cartItems.splice(itemIndex, 1);
+  } else if (cartAction === "increase") {
+    cartItems[itemIndex].quantity += 1;
+  } else if (cartAction === "decrease") {
+    cartItems[itemIndex].quantity -= 1;
+    if (cartItems[itemIndex].quantity < 1) cartItems.splice(itemIndex, 1);
+  } else {
+    return;
+  }
+  saveCart();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!cartOverlay.classList.contains("is-open")) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    setCartOpen(false);
+  } else if (event.key === "Tab") {
+    const focusable = [...cartDrawer.querySelectorAll('a[href], button:not([disabled])')]
+      .filter((element) => !element.closest("[hidden]"));
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key !== cartStorageKey) return;
+  try {
+    const updatedCart = event.newValue ? JSON.parse(event.newValue) : [];
+    if (!Array.isArray(updatedCart) || updatedCart.some((item) => !isValidCartItem(item))) {
+      console.error("Received invalid cart data from another tab.");
+      return;
+    }
+    cartItems = updatedCart;
+    renderCart();
+  } catch (error) {
+    console.error("Could not update the cart from another tab:", error);
+  }
+});
+
+document.addEventListener("site-language-change", renderCart);
+renderCart();
 
 const menuButton = document.querySelector(".menu-button");
 const mobileMenu = document.querySelector(".mobile-menu");
@@ -750,4 +1086,15 @@ if (productGrid) {
 
   document.addEventListener("site-language-change", loadProducts);
   loadProducts();
+}
+
+const contactForm = document.querySelector(".contact-form");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const status = contactForm.querySelector(".contact-form-status");
+    if (status) status.textContent = translate("მადლობა! თქვენი შეტყობინება მიღებულია.", activeLanguage);
+    contactForm.reset();
+  });
 }

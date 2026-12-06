@@ -18,12 +18,15 @@
       <span class="brand-copy"><span>COMFORT</span><strong>SHOP</strong></span>
     </a>
 
-    <label class="site-search">
+    <form class="site-search" role="search" action="shop.html" method="get">
+      <button type="submit" aria-label="ძებნა">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
-      <input type="search" placeholder="ძებნა" aria-label="ძებნა">
-    </label>
+      </button>
+      <input type="search" name="search" placeholder="ძებნა" aria-label="ძებნა">
+    </form>
 
     <nav class="nav-right" aria-label="Main navigation">
+      <div class="nav-items">
       <div class="categories-menu-wrap">
         <button class="nav-categories" type="button" aria-expanded="false" aria-controls="category-mega-menu">კატეგორიები</button>
         <div class="category-mega-menu" id="category-mega-menu" role="region" aria-label="პროდუქტის კატეგორიები">
@@ -99,7 +102,7 @@
         </div>
       </div>
       <a href="about.html" aria-current="page">ჩვენ შესახებ</a>
-      <a href="#contact">კონტაქტი</a>
+      <a href="contact.html">კონტაქტი</a>
       <div class="language-switcher">
         <button class="language" type="button" aria-label="Select language" aria-haspopup="menu" aria-expanded="false" aria-controls="language-options">
           <img class="flag" src="assets/flags/Flag_of_Georgia.svg" alt="">
@@ -116,12 +119,14 @@
           </button>
         </div>
       </div>
-      <button class="icon-button basket" aria-label="Basket">
+      <button class="icon-button basket" type="button" aria-label="Basket" aria-controls="cart-drawer" aria-expanded="false">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h3l3 14h12l3-10H9M12 25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm10 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+        <span class="basket-count" aria-hidden="true" hidden>0</span>
       </button>
       <button class="icon-button menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation">
         <span></span><span></span><span></span>
       </button>
+      </div>
     </nav>
   </header>
 
@@ -191,7 +196,7 @@
       <div class="mobile-category-links" id="mobile-category-links" hidden></div>
     </div>
     <a href="about.html" aria-current="page">ჩვენ შესახებ</a>
-    <a href="#contact">კონტაქტი</a>
+    <a href="contact.html">კონტაქტი</a>
   </div>
 
   <script src="script.js"></script>

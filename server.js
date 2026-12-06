@@ -11,7 +11,12 @@ const port = Number(process.env.PORT || 8000);
 const maxImageCount = 6;
 const maxImageSize = 5 * 1024 * 1024;
 const maxRequestSize = maxImageCount * maxImageSize * 2 + 1_000_000;
-const allowedOrigins = new Set(["http://127.0.0.1:5500", "http://localhost:5500"]);
+const allowedOrigins = new Set([
+  "http://127.0.0.1:5500",
+  "http://localhost:5500",
+  "http://127.0.0.1:8000",
+  "http://localhost:8000"
+]);
 const categoryGroups = {
   tables: ["consoles", "living-tables", "writing-tables", "coffee-tables", "outdoor-tables", "kitchen-tables", "decorative-tables", "vanity-tables"],
   cabinets: ["display-cabinets"],

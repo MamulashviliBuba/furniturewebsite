@@ -213,7 +213,7 @@ function renderProduct(product) {
             </dl>
           ` : ""}
           <div class="product-detail-actions">
-            <a class="product-detail-action" data-whatsapp-action="cart" target="_blank" rel="noopener noreferrer">კალათაში დამატება</a>
+            <button class="product-detail-action add-to-cart" type="button" data-add-to-cart>კალათაში დამატება</button>
             <a class="product-detail-action buy-now" data-whatsapp-action="buy" target="_blank" rel="noopener noreferrer">ახლავე ყიდვა</a>
           </div>
         </article>
@@ -263,15 +263,12 @@ function renderProduct(product) {
     const price = formatPrice(product.salePrice || product.price);
     const requests = {
       ka: {
-        cart: "გამარჯობა, გთხოვთ კალათაში დაამატოთ ეს პროდუქტი:",
         buy: "გამარჯობა, მსურს ამ პროდუქტის შეძენა:"
       },
       en: {
-        cart: "Hello, please add this product to my cart:",
         buy: "Hello, I would like to buy this product:"
       },
       ru: {
-        cart: "Здравствуйте, добавьте, пожалуйста, этот товар в корзину:",
         buy: "Здравствуйте, я хотел(а) бы купить этот товар:"
       }
     };
@@ -348,6 +345,23 @@ function renderProduct(product) {
       renderPreviews();
     });
   });
+
+  detailContent.querySelector("[data-add-to-cart]").addEventListener("click", () => {
+    const activeColor = detailContent.querySelector("[data-color-variant-index].active");
+    const selectedVariant = colorVariants[Number(activeColor?.dataset.colorVariantIndex)];
+    if (typeof window.addToCart !== "function") {
+      throw new Error("The cart is unavailable.");
+    }
+    window.addToCart({
+      id: String(product.id),
+      name: product.names?.ka || product.name,
+      names: product.names,
+      price: Number(product.salePrice || product.price),
+      image: getImageUrl(activeImages[0]),
+      variant: selectedVariant?.name || ""
+    });
+  });
+
   renderPreviews();
 
   imageTrigger.addEventListener("click", () => {
