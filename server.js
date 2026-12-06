@@ -22,7 +22,7 @@ const categoryGroups = {
   cabinets: ["display-cabinets"],
   dressers: ["dressers", "nightstands"],
   closets: ["wardrobes"],
-  decor: ["lighting", "vases", "wall-art", "tableware", "curtains", "room-dividers", "boxes", "chests", "sconces", "rugs"],
+  decor: ["lighting", "vases", "wall-art", "mirrors", "souvenirs", "tableware", "curtains", "room-dividers", "boxes", "chests", "sconces", "rugs"],
   desks: ["writing-tables"],
   chairs: ["computer-chairs", "armchairs", "chairs", "benches", "poufs"],
   japanese: ["wabi-sabi", "yakisugi"]
