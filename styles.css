@@ -159,9 +159,9 @@ button {
   top: calc(100% + 14px);
   left: 50%;
   width: min(960px, 100vw - 32px);
-  max-height: min(72vh, 620px);
+  max-height: none;
   padding: 28px 32px;
-  overflow-y: auto;
+  overflow: visible;
   border: 1px solid rgba(66, 77, 45, 0.16);
   border-top: 3px solid #424d2d;
   border-radius: 12px;
